@@ -1,16 +1,36 @@
-# React + Vite
+# Hala Technical Solutions Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Multi-page React website for Hala Technical Solutions, built with Vite, React Router, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install dependencies:
 
-## React Compiler
+	npm install
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. Start development server:
 
-## Expanding the ESLint configuration
+	npm run dev
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+3. Build for production:
+
+	npm run build
+
+## GitHub Pages deployment
+
+Deployment is automated via GitHub Actions using the workflow in [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
+
+### What is configured
+
+1. Vite base path is set to /halatech/ in [vite.config.js](vite.config.js).
+2. React Router uses import.meta.env.BASE_URL basename in [src/App.jsx](src/App.jsx).
+3. On every push to main, GitHub Actions builds and deploys the dist folder to GitHub Pages.
+
+### One-time GitHub repository setting
+
+In your GitHub repo settings:
+
+1. Go to Settings > Pages.
+2. Under Build and deployment, set Source to GitHub Actions.
+
+After that, each push to main automatically redeploys the site.
